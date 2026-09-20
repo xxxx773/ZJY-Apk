@@ -39,6 +39,9 @@ App 不猜滑块轨迹、不做图像识别、也不缓存验证结果。
 > 第三方 SDK，在 WebView 里加载不稳，页面也打不开。改成现在这样：**表单在 App 里，
 > 只把滑块那一个组件拉起来**，依赖面小得多。
 
+**实测状态：真机（安卓 WebView）上官方滑块能正常弹出、能滑过、能登录成功。**
+这条链路是端到端验证过的，不是只在模拟环境跑通。
+
 ## 认证方式（跟常见同类工具不一样）
 
 不是 session cookie，是 **token**，而且是两段：
@@ -82,9 +85,13 @@ App 不猜滑块轨迹、不做图像识别、也不缓存验证结果。
 干跑真实平台（不装 App）：
 
 ```bash
-node scripts/login-live.mjs --user 学号 --pass 密码     # 走验证码登录 + 扫课程接口
-node scripts/login-live.mjs --token <access_token>      # 直接拿 token 接管
+node scripts/login-live.mjs --token <凭证>              # 换 token + 拉课程 + 拉课件
+node scripts/login-live.mjs --token <凭证> --brush      # 再加一步：真提交一门课
 ```
 
-token 有效 12 小时，缓存在 `data/live-session.json`。
+凭证可以是 `loginToken` 也可以是 `access_token`，脚本自己分辨。
+缓存 12 小时，在 `data/live-session.json`。
+
+> 命令行里过不了滑块（那是官方的人机验证组件，必须在界面里滑），
+> 所以 CLI 只走「已有凭证」这条路。要从头登录就用 App。
 

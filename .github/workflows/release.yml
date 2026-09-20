@@ -1,0 +1,81 @@
+name: Release
+
+# 打一个 v* 的 tag 就自动出包并发布 Release，APK 作为附件。
+#   git tag v0.3.0 && git push origin v0.3.0
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '要发布的版本号（例如 v0.3.0）'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: 出包并发布
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Capacitor 7 + compileSdk 35 需要 JDK 17 以上
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: 先跑测试，绿了才发布
+        run: npm run verify
+
+      - name: 同步引擎与界面
+        run: node scripts/sync-web.mjs
+
+      - name: 安装 Capacitor 依赖
+        working-directory: mobile
+        run: npm install --no-audit --no-fund
+
+      - name: 生成 Android 壳工程
+        working-directory: mobile
+        run: |
+          if [ ! -d android ]; then npx cap add android; fi
+          npx cap sync android
+
+      - name: 编译 APK
+        working-directory: mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: 重命名产物
+        id: apk
+        run: |
+          VER="${{ github.event.inputs.tag || github.ref_name }}"
+          NAME="ZJY-Assistant-${VER}.apk"
+          cp mobile/android/app/build/outputs/apk/debug/app-debug.apk "dist-${NAME}"
+          echo "file=dist-${NAME}" >> "$GITHUB_OUTPUT"
+          echo "name=${NAME}" >> "$GITHUB_OUTPUT"
+          echo "sha=$(sha256sum "dist-${NAME}" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: 发布 Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: ZJY 助手 ${{ github.event.inputs.tag || github.ref_name }}
+          files: ${{ steps.apk.outputs.file }}
+          generate_release_notes: true
+          body: |
+            **SHA256**：`${{ steps.apk.outputs.sha }}`
+
+            下载安装：把 APK 传到手机，允许「安装未知来源应用」即可。
+            装过同包名旧版的话先卸载（debug 包签名不同）。

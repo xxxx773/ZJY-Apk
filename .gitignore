@@ -1,0 +1,26 @@
+# 依赖
+node_modules/
+mobile/node_modules/
+
+# 生成物（都由 npm 脚本产生，不要提交）
+web/core/
+mobile/www/
+mobile/android/
+mobile/ios/
+dist/
+build/
+
+# 本地运行数据：干跑脚本缓存的凭证等，绝不提交
+data/
+.env
+
+# 密钥与产物
+*.keystore
+*.jks
+*.apk
+*.aab
+
+# 杂项
+*.log
+.DS_Store
+Thumbs.db

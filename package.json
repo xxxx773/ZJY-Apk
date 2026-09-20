@@ -1,0 +1,41 @@
+{
+  "name": "zjy-apk",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "ZJY 助手：智慧职教刷课工具（SPOC / MOOC / 资源库），引擎跑在手机 App 里，不需要服务端",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xxxx773/ZJY-Apk.git"
+  },
+  "keywords": [
+    "icve",
+    "智慧职教",
+    "职教云",
+    "capacitor",
+    "android"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "mock-platform"
+  ],
+  "scripts": {
+    "test": "npm run verify",
+    "verify": "node scripts/build-core.mjs && node scripts/verify-runtime.mjs && node scripts/audit-icons.mjs && node scripts/audit-app-icon.mjs && node scripts/e2e.mjs",
+    "verify:runtime": "node scripts/verify-runtime.mjs",
+    "e2e": "node scripts/build-core.mjs && node scripts/e2e.mjs",
+    "audit:icons": "node scripts/audit-icons.mjs",
+    "audit:appicon": "node scripts/audit-app-icon.mjs",
+    "build:core": "node scripts/build-core.mjs",
+    "sync:web": "node scripts/sync-web.mjs",
+    "apk": "node scripts/prepare-mobile.mjs",
+    "preview": "node scripts/build-core.mjs && node scripts/preview.mjs",
+    "mock": "node mock-platform/server.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "login:live": "node scripts/login-live.mjs",
+    "check": "node --check engine/platforms/icve.mjs && node --check engine/tasks/brush.mjs && node --check engine/runtime/aes.mjs && node --check web/app.js && node --check web/engine-api.mjs"
+  }
+}

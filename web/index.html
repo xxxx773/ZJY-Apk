@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#0b0b0b" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="ZJY 助手" />
+<title>ZJY 助手</title>
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<!-- 图标：手绘 SVG，24 网格，描边按显示尺寸分档（20px 用 1.7 / 16px 用 2.1）
+     全部经过像素级审查，数据见 docs/ICONS.md -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5"/>
+    </symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24">
+      <path d="M8.5 4.5 4.5 8l4 3.5M4.5 8h15M15.5 19.5 19.5 16l-4-3.5M19.5 16h-15"/>
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <path d="M8.5 5.5v13M15.5 5.5v13"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M8 5.5v13L19.5 12 8 5.5Z"/>
+    </symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24">
+      <rect x="6.5" y="6.5" width="11" height="11" rx="2"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M4.2 12a7.8 7.8 0 0 1 13.3-5.5M17.5 3v3.5H14M19.8 12a7.8 7.8 0 0 1-13.3 5.5M6.5 21v-3.5H10"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.6 9.6 17 19 7.2"/>
+    </symbol>
+    <symbol id="i-erase" viewBox="0 0 24 24">
+      <path d="M4.5 7.5h15M7.2 7.5l.9 11.8h7.8l.9-11.8"/>
+    </symbol>
+    <symbol id="i-login" viewBox="0 0 24 24">
+      <path d="M14 4.5H6.5v15H14M11 12h9.5M17 8.5 20.5 12 17 15.5"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.2 15.2 20.5 20.5"/>
+    </symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24">
+      <path d="M8.5 5.5 15 12l-6.5 6.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============================ 登录 ============================ -->
+<section id="loginPage" class="login">
+  <div class="login-inner">
+    <h1>ZJY 助手</h1>
+    <p class="login-sub">用智慧职教账号登录，点登录后滑一下官方滑块</p>
+
+    <div class="login-card">
+      <div class="field">
+        <label for="username">账号 / 学号</label>
+        <input id="username" type="text" inputmode="text" autocomplete="username"
+               autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="请输入智慧职教账号" />
+      </div>
+      <div class="field">
+        <label for="password">密码</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="请输入密码" />
+      </div>
+
+      <!-- 官方滑块由这个按钮触发（阿里云验证码组件自己弹） -->
+      <button id="loginBtn" class="btn btn-primary btn-block">
+        <svg class="ico ico-sm"><use href="#i-login"/></svg><span id="loginText">登录</span>
+      </button>
+      <p id="loginMsg" class="login-msg"></p>
+    </div>
+
+    <ul class="steps">
+      <li><i class="step-n">1</i><span>填账号密码，点<b>登录</b></span></li>
+      <li><i class="step-n">2</i><span>弹出的<b>官方滑块</b>自己滑一下</span></li>
+      <li><i class="step-n">3</i><span>通过后自动进主界面</span></li>
+    </ul>
+  </div>
+</section>
+<!-- ============================ 主界面 ============================ -->
+<section id="appPage" class="app hide">
+  <header class="hdr">
+    <div class="hdr-main">
+      <h2>刷课</h2>
+      <div class="hdr-sub" id="accountLine">未登录</div>
+    </div>
+    <span class="ver num" id="appVersion"></span>
+    <button id="switchAccount" class="btn btn-icon" title="切换账号">
+      <svg class="ico"><use href="#i-swap"/></svg>
+    </button>
+  </header>
+
+  <main class="content">
+    <div id="taskCard" class="task hide">
+      <div class="task-top">
+        <span class="task-state"><i id="taskDot" class="dot blink"></i><span id="taskState">刷课中</span></span>
+        <span class="task-pct num" id="taskPct">0%</span>
+      </div>
+      <div class="bar"><i id="taskBar" style="width:0%"></i></div>
+      <div class="task-cur" id="taskCur">准备中…</div>
+      <div class="task-btns">
+        <button id="pauseBtn" class="btn btn-outline btn-sm">
+          <svg class="ico ico-sm"><use href="#i-pause"/></svg><span id="pauseText">暂停</span>
+        </button>
+        <button id="stopBtn" class="btn btn-quiet btn-sm">
+          <svg class="ico ico-sm"><use href="#i-stop"/></svg><span>停止</span>
+        </button>
+      </div>
+    </div>
+
+    <details class="card" id="coursesCard">
+      <summary class="card-hd">
+        <h3>我的课程</h3>
+        <span class="sum-stat" id="coursesStat">未同步</span>
+        <svg class="ico ico-sm chev"><use href="#i-chev"/></svg>
+        <button id="syncBtn" class="btn btn-quiet btn-sm sum-btn">
+          <svg class="ico ico-sm"><use href="#i-refresh"/></svg><span id="syncText">同步</span>
+        </button>
+      </summary>
+
+      <div class="pick-bar">
+        <div class="search">
+          <svg class="ico ico-sm"><use href="#i-search"/></svg>
+          <input id="courseSearch" type="search" placeholder="搜课程 / 老师" autocomplete="off" />
+        </div>
+        <button id="pickIncomplete" class="btn btn-quiet btn-sm">选未完成</button>
+        <button id="pickClear" class="btn btn-quiet btn-sm">清空</button>
+      </div>
+
+      <div id="domainFilter"></div>
+      <div id="courseList" class="courses"></div>
+    </details>
+
+    <details class="card params" id="paramsCard">
+      <summary class="card-hd">
+        <h3>刷课参数</h3>
+        <span class="sum-hint" id="paramsHint">默认即可</span>
+        <svg class="ico ico-sm chev"><use href="#i-chev"/></svg>
+      </summary>
+      <div class="card-bd">
+        <div class="opt">
+          <div class="opt-lb"><span>每批上报</span><b class="num" id="tickVal">300 秒</b></div>
+          <input id="tickSeconds" type="range" min="15" max="900" step="15" value="300" />
+        </div>
+        <div class="opt">
+          <div class="opt-lb"><span>节奏倍率</span><b class="num" id="speedVal">3x</b></div>
+          <input id="speed" type="range" min="1" max="10" step="0.5" value="3" />
+        </div>
+        <label class="switch"><input id="onlyIncomplete" type="checkbox" checked /><span>只刷未完成章节</span></label>
+
+        <label class="switch"><input id="autoDiscuss" type="checkbox" /><span>自动发讨论</span></label>
+        <div id="discussBox" class="sub hide">
+          <div class="opt-lb"><span>讨论内容</span><b class="soft">每个话题都用这句</b></div>
+          <textarea id="discussText" rows="2">这个章节的内容讲得比较清楚，重点已经记到笔记里了。</textarea>
+        </div>
+      </div>
+    </details>
+
+    <div class="card">
+      <div class="card-hd">
+        <h3>刷课日志</h3>
+        <button id="clearLog" class="btn btn-quiet btn-sm">
+          <svg class="ico ico-sm"><use href="#i-erase"/></svg><span>清屏</span>
+        </button>
+      </div>
+      <pre id="log" class="log"></pre>
+    </div>
+  </main>
+
+  <div class="dock">
+    <div class="dock-info"><b id="pickedInfo">未选课程</b><span>选好课程后开始</span></div>
+    <button id="brushBtn" class="btn btn-primary">
+      <svg class="ico ico-sm"><use href="#i-play"/></svg><span>开始刷课</span>
+    </button>
+  </div>
+</section>
+
+<div id="toast" class="toast"></div>
+<!-- 官方滑块的挂载点（阿里云验证码组件自己往里画） -->
+<div id="captcha-host"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

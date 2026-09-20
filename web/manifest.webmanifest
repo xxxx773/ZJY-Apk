@@ -1,0 +1,19 @@
+{
+  "name": "ZJY 助手",
+  "short_name": "ZJY 助手",
+  "description": "智慧职教刷课工具：SPOC / MOOC / 资源库，无服务端",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b0b",
+  "theme_color": "#0b0b0b",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

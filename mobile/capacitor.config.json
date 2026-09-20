@@ -1,0 +1,28 @@
+{
+  "appId": "cn.zjy.assistant",
+  "appName": "ZJY 助手",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true,
+    "webContentsDebuggingEnabled": true
+  },
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true,
+    "allowNavigation": [
+      "*.icve.com.cn",
+      "icve.com.cn",
+      "*.alicdn.com",
+      "*.aliyuncs.com"
+    ]
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "CapacitorCookies": {
+      "enabled": true
+    }
+  }
+}

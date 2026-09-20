@@ -1,0 +1,247 @@
+/* 职教助手 —— 单色（黑白灰）设计系统
+ * 层次全靠线条、留白、明度差做，图标全是手绘 SVG，不引入任何外部资源。
+ * 唯一例外：错误文字用一个克制的红，这是可用性底线。 */
+
+:root{
+  --bg:#0b0b0b;
+  --bg-elev:#131313;
+  --bg-elev2:#1a1a1a;
+  --bg-inset:#080808;
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.16);
+  --fg:#fafafa;
+  --fg-2:#a8a8a8;
+  --fg-3:#6e6e6e;
+  --fg-4:#3f3f3f;
+  --inv-bg:#fafafa;
+  --inv-fg:#0b0b0b;
+  --err:#ff5c5c;
+  --r-card:16px;
+  --r-btn:11px;
+  --r-sm:8px;
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--bg);color:var(--fg);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em}
+svg{display:block}
+.hide{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------------------------------------------------------- 图标 */
+.ico{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+/* 小图标必须加粗，否则 16px 下描边只有 1.1px 会发灰 */
+.ico-sm{width:16px;height:16px;stroke-width:2.1}
+
+/* ---------------------------------------------------------- 登录页 */
+.login{
+  min-height:100dvh;display:flex;flex-direction:column;justify-content:center;
+  padding:calc(24px + var(--safe-t)) 18px calc(20px + var(--safe-b));
+}
+.login-inner{width:100%;max-width:420px;margin:0 auto}
+.login h1{text-align:center;font-size:25px;letter-spacing:.02em}
+.login-sub{text-align:center;color:var(--fg-3);font-size:13px;margin:9px 0 20px}
+.login-msg{min-height:20px;margin:16px 0 0;font-size:13px;color:var(--fg-3);text-align:center;line-height:1.6}
+.login-msg.err{color:var(--err)}
+
+/* ---------------------------------------------------------- 按钮 */
+.btn{
+  font-family:inherit;font-size:14.5px;font-weight:550;
+  border:1px solid transparent;border-radius:var(--r-btn);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 18px;min-height:44px;
+  transition:opacity .14s, background .14s, border-color .14s, transform .08s;
+}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.42;pointer-events:none}
+.btn-primary{background:var(--inv-bg);color:var(--inv-fg)}
+.btn-primary:active{background:#e2e2e2}
+.btn-outline{background:transparent;border-color:var(--line-2);color:var(--fg)}
+.btn-outline:active{background:var(--bg-elev2)}
+.btn-quiet{background:transparent;border-color:var(--line);color:var(--fg-3)}
+.btn-block{width:100%}
+.btn-lg{min-height:52px;font-size:16px}
+.btn-sm{min-height:34px;padding:7px 12px;font-size:12.5px;border-radius:var(--r-sm)}
+.btn-icon{width:38px;height:38px;padding:0;border-radius:var(--r-sm);border-color:var(--line);color:var(--fg-2);background:transparent}
+
+/* ---------------------------------------------------------- 主界面 */
+.app{min-height:100dvh;display:flex;flex-direction:column}
+.hdr{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;
+  padding:calc(14px + var(--safe-t)) 18px 14px;
+  background:rgba(11,11,12,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);
+}
+.hdr-main{flex:1;min-width:0}
+.hdr h2{font-size:17px}
+.hdr-sub{font-size:12.5px;color:var(--fg-3);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ver{font-size:10.5px;color:var(--fg-4);align-self:center;margin-right:2px}
+
+.content{flex:1;width:100%;max-width:600px;margin:0 auto;padding:18px 16px 130px}
+
+.card{background:var(--bg-elev);border:1px solid var(--line);border-radius:var(--r-card);margin-bottom:14px;overflow:hidden}
+.card-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px}
+.card-hd+.card-hd{border-top:1px solid var(--line)}
+.card-hd h3{font-size:14.5px;font-weight:600}
+.card-bd{padding:0 18px 18px}
+
+/* 任务卡 */
+.task{background:var(--bg-elev);border:1px solid var(--line-2);border-radius:var(--r-card);padding:18px;margin-bottom:14px}
+.task-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.task-state{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--fg-2);font-weight:550}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--fg)}
+.dot.blink{animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.dot.hollow{background:transparent;border:1.5px solid var(--fg-2)}
+.task-pct{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.bar{height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--fg);border-radius:2px;transition:width .35s ease}
+.task-cur{font-size:12.5px;color:var(--fg-3);margin-top:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.task-btns{display:flex;gap:10px;margin-top:16px}
+.task-btns .btn{flex:1}
+
+/* 课程：可能有几百门，列表固定高度内滚动，页面不会长到没边 */
+.courses{max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.course{display:flex;gap:12px;align-items:flex-start;padding:13px 18px;border-top:1px solid var(--line);cursor:pointer;transition:background .14s}
+.course:first-child{border-top:none}
+.course:active{background:var(--bg-elev2)}
+.course.done .course-title{color:var(--fg-3)}
+.box{
+  flex:0 0 auto;width:21px;height:21px;margin-top:1px;border-radius:6px;
+  border:1.5px solid var(--line-2);display:grid;place-items:center;color:transparent;
+  transition:background .14s,border-color .14s,color .14s;
+}
+.course.on .box{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.course-main{flex:1;min-width:0}
+.course-title{font-size:14px;font-weight:500;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.course-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:10.5px;font-weight:500;color:var(--fg-3);border:1px solid var(--line);border-radius:5px;padding:2px 6px;flex:0 0 auto}
+.tag.solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.course-foot{display:flex;align-items:center;gap:10px;margin-top:9px}
+.course-foot .bar{flex:1;min-width:40px}
+.course-pct{font-size:12px;font-weight:600;color:var(--fg-2);min-width:34px;text-align:right;flex:0 0 auto}
+.course.done .course-pct{color:var(--fg-3)}
+
+/* 选课工具条：搜索 + 一键选未完成 */
+.pick-bar{display:flex;gap:8px;align-items:center;padding:0 18px 12px}
+.search{
+  flex:1;min-width:0;display:flex;align-items:center;gap:8px;
+  background:var(--bg-inset);border:1px solid var(--line);border-radius:var(--r-btn);padding:0 12px;
+  transition:border-color .15s;
+}
+.search:focus-within{border-color:var(--line-2)}
+.search .ico{color:var(--fg-4)}
+.search input{
+  flex:1;min-width:0;background:transparent;border:none;outline:none;color:var(--fg);
+  font-family:inherit;font-size:14px;padding:11px 0;
+}
+.search input::placeholder{color:var(--fg-4)}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none}
+
+/* 板块筛选 */
+.chips{display:flex;gap:7px;overflow-x:auto;padding:0 18px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;font-family:inherit;font-size:12.5px;padding:7px 13px;border-radius:999px;white-space:nowrap;
+  border:1px solid var(--line);color:var(--fg-3);background:transparent;cursor:pointer;transition:.14s;min-height:32px;
+}
+.chip.on{background:var(--fg);border-color:var(--fg);color:var(--bg);font-weight:600}
+
+/* 折叠面板（我的课程 / 刷课参数）：默认都收起，标题上带摘要 */
+details.card>summary{list-style:none;cursor:pointer;user-select:none}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary .chev{color:var(--fg-4);transition:transform .18s;flex:0 0 auto}
+details.card[open]>summary .chev{transform:rotate(90deg)}
+details.card>summary:active{background:var(--bg-elev2)}
+.sum-stat{margin-left:auto;font-size:11.5px;color:var(--fg-3);white-space:nowrap}
+.sum-hint{margin-left:auto;font-size:12px;color:var(--fg-4);white-space:nowrap}
+.sum-btn{flex:0 0 auto}
+details.card[open]>summary{border-bottom:1px solid var(--line)}
+.sub{margin-top:4px;padding-top:14px;border-top:1px solid var(--line)}
+.opt-lb .soft{font-weight:400;color:var(--fg-3);font-size:12px}
+.opt{margin-bottom:20px}
+.opt:last-of-type{margin-bottom:10px}
+.opt-lb{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--fg-2);margin-bottom:11px}
+.opt-lb b{color:var(--fg);font-size:13px;font-weight:600}
+input[type=range]{width:100%;height:2px;border-radius:2px;background:rgba(255,255,255,.14);-webkit-appearance:none;appearance:none;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--fg);border:none}
+.switch{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--fg-3);padding:11px 0;cursor:pointer}
+.switch input{width:18px;height:18px;accent-color:#fafafa;margin:0}
+.switch input:checked~span{color:var(--fg)}
+
+/* 日志 */
+.log{
+  margin:0;height:280px;overflow:auto;background:var(--bg-inset);padding:14px 16px;
+  font:12px/1.75 ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;
+  white-space:pre-wrap;word-break:break-all;color:var(--fg-3);
+}
+.log::-webkit-scrollbar{width:4px}
+.log::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:2px}
+.log .ok{color:var(--fg)}
+.log .warn{color:var(--fg-2)}
+.log .err{color:var(--err)}
+.log .info{color:var(--fg-3)}
+
+.empty{color:var(--fg-4);font-size:13px;text-align:center;padding:34px 0}
+
+/* 底部操作栏 */
+.dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:14px;
+  padding:14px 18px calc(14px + var(--safe-b));
+  background:rgba(11,11,12,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);
+}
+.dock-info{flex:1;font-size:12.5px;color:var(--fg-3)}
+.dock-info b{display:block;color:var(--fg);font-size:15px;font-weight:600;margin-bottom:1px}
+.dock .btn{padding:14px 26px;font-size:15px}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(104px + var(--safe-b));
+  transform:translateX(-50%) translateY(12px);z-index:80;
+  background:var(--bg-elev2);border:1px solid var(--line-2);color:var(--fg);
+  padding:11px 20px;border-radius:999px;font-size:13.5px;max-width:86vw;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 讨论内容输入 */
+textarea{
+  width:100%;background:var(--bg-inset);border:1px solid var(--line);border-radius:var(--r-sm);
+  color:var(--fg);font-family:inherit;font-size:13.5px;line-height:1.6;padding:11px 12px;
+  resize:none;outline:none;transition:border-color .15s;
+}
+textarea:focus{border-color:var(--line-2)}
+textarea::placeholder{color:var(--fg-4)}
+/* ---------------------------------------------------- 登录表单 */
+/* 滑块不在这里画：点「登录」后由官方阿里云验证码组件自己弹出来 */
+.login-card{
+  background:var(--bg-elev);border:1px solid var(--line);border-radius:var(--r-card);
+  padding:20px 18px 18px;
+}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;color:var(--fg-3);margin-bottom:7px}
+.field input{
+  width:100%;background:var(--bg-inset);border:1px solid var(--line);color:var(--fg);
+  border-radius:var(--r-btn);padding:14px 15px;font-size:15.5px;outline:none;
+  transition:border-color .15s, background .15s;
+}
+.field input::placeholder{color:var(--fg-4)}
+.field input:focus{border-color:var(--line-2);background:#0d0d0d}
+.btn-block{width:100%;margin-top:4px}
+.steps{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.steps li{display:flex;gap:11px;align-items:flex-start;font-size:13px;color:var(--fg-3);line-height:1.5}
+.step-n{
+  flex:0 0 auto;width:19px;height:19px;border-radius:50%;margin-top:1px;
+  border:1px solid var(--line-2);color:var(--fg-3);
+  font-size:11px;font-weight:600;display:grid;place-items:center;font-style:normal;
+}
+.steps b{color:var(--fg-2);font-weight:600}
+
+/* 官方验证码组件的挂载点：不占位，弹窗由它自己定位 */
+#captcha-host{position:fixed;left:0;top:0;width:0;height:0;overflow:visible;z-index:80}

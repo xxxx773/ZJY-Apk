@@ -1,0 +1,17 @@
+# 统一用 LF：避免 Windows 上写、Linux 上跑时整个仓库 diff 爆炸
+* text=auto eol=lf
+
+# 这些是二进制，别做换行/编码转换
+*.png binary
+*.jpg binary
+*.webp binary
+*.apk binary
+*.aar binary
+*.jar binary
+*.keystore binary
+*.zip binary
+
+# 生成物在 diff 里没有意义
+web/core/** linguist-generated=true
+mobile/www/** linguist-generated=true
+mobile/icons/** linguist-generated=true

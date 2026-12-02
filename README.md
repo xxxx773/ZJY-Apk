@@ -4,14 +4,24 @@ ZJY 助手是面向智慧职教的 Android 应用，支持同步 SPOC（职教�
 
 ## 下载与安装
 
-**[下载 v0.8.32 Android APK](https://github.com/xxxx773/ZJY-Apk/releases/download/v0.8.32/ZJY-Android-0.8.32-SPOC-Fix.apk)** · [查看历史版本](https://github.com/xxxx773/ZJY-Apk/releases)
+**[下载 v0.8.33 Android APK](https://github.com/xxxx773/ZJY-Apk/releases/download/v0.8.33/ZJY-Android-0.8.33-SPOC-Fix.apk)** · [查看历史版本](https://github.com/xxxx773/ZJY-Apk/releases)
 
-当前发布版本为 [v0.8.32](https://github.com/xxxx773/ZJY-Apk/releases/tag/v0.8.32)，安装包约 3.8 MB。
+当前发布版本为 [v0.8.33](https://github.com/xxxx773/ZJY-Apk/releases/tag/v0.8.33)，安装包约 3.8 MB。
 
-1. 打开发布页，在 **Assets** 下选择以 `.apk` 结尾的文件。v0.8.32 的安装包名为 `ZJY-Android-0.8.32-SPOC-Fix.apk`。也可以直接点击上方下载按钮。
+1. 打开发布页，在 **Assets** 下选择以 `.apk` 结尾的文件。v0.8.33 的安装包名为 `ZJY-Android-0.8.33-SPOC-Fix.apk`。也可以直接点击上方下载按钮。
 2. 在安卓手机上打开下载好的 APK。若系统提示需要授权，在设置里允许当前浏览器或文件管理器安装应用。
-3. 已安装 0.8.31「ZJY SPOC 修复版」的用户可覆盖安装。原 0.8.30 用户可并行安装修复版，并重新登录。
-4. 打开应用，确认版本显示 `v0.8.32-spocfix`。
+3. 已安装 0.8.31、0.8.32「ZJY SPOC 修复版」的用户可覆盖安装。原 0.8.30 用户可并行安装修复版，并重新登录。
+4. 打开应用，确认版本显示 `v0.8.33-spocfix`。
+
+## 0.8.33 修复记录
+
+2026 年 12 月 2 日更新。本版适配 SPOC 官网当前课程列表接口，并修复 SPOC 和资源库只读取一页、异常结果误判为空列表的问题。重复分页或分页提前结束时会报告错误，保留旧课程缓存。
+
+- 安装包为 `ZJY-Android-0.8.33-SPOC-Fix.apk`，约 3.8 MB。
+- 200 项本地逻辑测试及最终 APK 的 9 个界面回归用例通过。
+- 安卓真机运行、官方登录和真实账号的线上结果仍需验证。
+
+[查看 0.8.33 详细修复说明](docs/ANDROID_0.8.33_FIXES.md)
 
 ## 0.8.32 修复记录
 
@@ -48,7 +58,7 @@ ZJY 助手是面向智慧职教的 Android 应用，支持同步 SPOC（职教�
 
 ## 从源码构建
 
-`main` 分支的 `package.json` 当前标注为 `0.3.0`。要安装 v0.8.32，请使用发布页 **Assets** 中的 `ZJY-Android-0.8.32-SPOC-Fix.apk`。
+`main` 分支的 `package.json` 当前标注为 `0.3.0`。要安装 v0.8.33，请使用发布页 **Assets** 中的 `ZJY-Android-0.8.33-SPOC-Fix.apk`。
 
 构建当前仓库源码需要 Node.js 20 或更高版本、JDK 17 或更高版本及 Android SDK。请设置 `ANDROID_HOME` 或 `ANDROID_SDK_ROOT` 指向 SDK 目录。
 
